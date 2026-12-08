@@ -1,5 +1,5 @@
 ﻿#region license
-// Copyright 2025 Utah Departement of Transportation
+// Copyright 2026 Utah Departement of Transportation
 // for Infrastructure - Utah.Udot.ATSPM.Infrastructure.Workflows/DecodeEventLogWorkflow.cs
 // 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -73,7 +73,7 @@ namespace Utah.Udot.ATSPM.Infrastructure.Workflows
             DecodeDeviceData.LinkTo(BatchEventLogs, new DataflowLinkOptions() { PropagateCompletion = true });
             BatchEventLogs.LinkTo(ArchiveDeviceData, new DataflowLinkOptions() { PropagateCompletion = true });
             ArchiveDeviceData.LinkTo(SaveEventsToRepo, new DataflowLinkOptions() { PropagateCompletion = true });
-            SaveEventsToRepo.LinkTo(Output, new DataflowLinkOptions() { PropagateCompletion = true });
+            SaveEventsToRepo.LinkTo(DataflowBlock.NullTarget<CompressedEventLogBase>());
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿#region license
-// Copyright 2025 Utah Departement of Transportation
+// Copyright 2026 Utah Departement of Transportation
 // for Infrastructure - Utah.Udot.ATSPM.Infrastructure.WorkflowSteps/ArchiveDataEvents.cs
 // 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -76,7 +76,7 @@ namespace Utah.Udot.ATSPM.Infrastructure.WorkflowSteps
                 dynamic comp = Activator.CreateInstance(typeof(CompressedEventLogs<>).MakeGenericType(g.Key.Item7));
 
                 comp.LocationIdentifier = g.Key.LocationIdentifier;
-                //comp.ArchiveDate = DateOnly.FromDateTime(s.Key.Date);
+                comp.ArchiveDate = new DateTime(g.Key.Year, g.Key.Month, g.Key.Day);
                 comp.Start = tl.Start;
                 comp.End = tl.End;
                 comp.DataType = g.Key.Item7;

@@ -76,7 +76,8 @@ export const LinkPivotOptionsComponent = (props: Props) => {
           sx={{
             maxHeight: 350,
             overflowY: 'auto',
-            outline: '1px solid #ccc',
+            outline: (theme) =>
+              `1px solid ${theme.palette.mode === 'light' ? '#ccc' : theme.palette.divider}`,
             mb: 2,
             flexGrow: 1,
           }}
@@ -105,14 +106,14 @@ export const LinkPivotOptionsComponent = (props: Props) => {
           noCalendar
         />
       </StyledPaper>
-      <Box display="flex">
+      <StyledPaper display="flex">
         <MultiSelectCheckbox
           itemList={daysOfWeekList}
           selectedItems={handler.selectedDays}
           setSelectedItems={handler.updateDaysOfWeek}
           header="Days To Include"
         />
-      </Box>
+      </StyledPaper>
       <StyledPaper
         sx={{
           padding: 3,

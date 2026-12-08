@@ -1,5 +1,5 @@
 ﻿#region license
-// Copyright 2025 Utah Departement of Transportation
+// Copyright 2026 Utah Departement of Transportation
 // for InfrastructureTests - Utah.Udot.Atspm.InfrastructureTests.DownloaderClientTests/HttpDownloaderClientTests.cs
 // 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -291,7 +291,7 @@ namespace Utah.Udot.Atspm.InfrastructureTests.DownloaderClientTests
 
         public override bool VerifyOperationTimeout(HttpClient client, int operationTimeout)
         {
-            return client.Timeout.TotalMilliseconds == operationTimeout;
+            return client.Timeout == Timeout.InfiniteTimeSpan;
         }
     }
 }

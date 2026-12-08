@@ -1,5 +1,5 @@
 ﻿#region license
-// Copyright 2025 Utah Departement of Transportation
+// Copyright 2026 Utah Departement of Transportation
 // for Data - Utah.Udot.Atspm.Data.Configuration/RegionConfiguration.cs
 // 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -33,6 +33,11 @@ namespace Utah.Udot.Atspm.Data.Configuration
             builder.Property(e => e.Description).HasMaxLength(50);
             builder.Property(e => e.Description).IsRequired();
 
+            builder.HasData(new Region
+            {
+                Id = 1,
+                Description = "Default"
+            });
         }
     }
 }

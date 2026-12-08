@@ -1,5 +1,5 @@
 // #region license
-// Copyright 2024 Utah Departement of Transportation
+// Copyright 2026 Utah Departement of Transportation
 // for WebUI - index.ts
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -43,9 +43,14 @@ export function setSecureCookie(
   value: string,
   options: CookieOptions = {}
 ): void {
+  const shouldUseSecureCookies =
+    typeof window !== 'undefined' && window.location.protocol === 'https:'
+
   const defaultOptions: CookieOptions = {
-    secure: true,
+    secure: shouldUseSecureCookies,
     expires: 1, // Default expiration: 1 day
+    sameSite: 'Lax',
+    path: '/',
   }
 
   const finalOptions = { ...defaultOptions, ...options }

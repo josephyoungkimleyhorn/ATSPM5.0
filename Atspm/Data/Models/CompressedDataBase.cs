@@ -1,5 +1,5 @@
 ﻿#region license
-// Copyright 2025 Utah Departement of Transportation
+// Copyright 2026 Utah Departement of Transportation
 // for Data - Utah.Udot.Atspm.Data.Models/CompressedDataBase.cs
 // 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,6 +29,11 @@ namespace Utah.Udot.Atspm.Data.Models
     public abstract class CompressedDataBase : StartEndRange, ILocationLayer
     {
         private IEnumerable<ILocationLayer> data;
+
+        /// <summary>
+        /// Calendar date the compressed record belongs to.
+        /// </summary>
+        public DateTime ArchiveDate { get; set; }
 
         ///<inheritdoc/>
         public string LocationIdentifier { get; set; }
